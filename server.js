@@ -6,7 +6,7 @@ const nodemailer = require('nodemailer');
 const twilio = require('twilio');
 
 const app = express();
-app.use(cors({ origin: 'https://youth-registration-and-attendance.netlify.app/' }));
+app.use(cors({ origin: 'https://youth-registration-and-attendance.netlify.app' }));
 app.use(express.json());
 
 // Configure nodemailer (use your SMTP credentials)
@@ -30,7 +30,7 @@ app.post('/api/send-announcement', async (req, res) => {
     try {
         if (emails && emails.length > 0) {
             await transporter.sendMail({
-                from: '"Church Announcement" <your_gmail@gmail.com>',
+                from: `"Church Announcement" <${process.env.GMAIL_USER}>`,
                 to: emails.join(','),
                 subject: `[Announcement] ${title}`,
                 text: message,
@@ -77,12 +77,22 @@ app.post('/api/send-announcement', async (req, res) => {
     }
 });
 
-app.listen(3000, () => {
-    console.log('Announcement server running on http://localhost:3000');
+app.get('/', (req, res) => {
+    res.send('Church Announcement API is running.');
 });
 
-const GMAIL_USER = process.env.GMAIL_USER;
-const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
-const TWILIO_ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID;
-const TWILIO_AUTH_TOKEN = process.env.TWILIO_AUTH_TOKEN;
-const TWILIO_FROM = process.env.TWILIO_FROM;
+// Set Firebase Auth persistence to local
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+    .then(() => {
+    // Existing and future Auth states are now persisted in the current session only.
+    // New sign-in will be persisted with local persistence.
+    })
+    .catch((error) => {
+    // Handle Errors here.
+    console.error(error);
+    });
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Announcement server running on port ${PORT}`);
+});
